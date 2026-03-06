@@ -1,0 +1,78 @@
+{
+  "_metadata": {
+    "extraction_timestamp": "2026-02-13T22:35:30.913740Z",
+    "source_api": "NHTSA vPIC",
+    "endpoint": "GetModelsForMakeId",
+    "make_id": 502,
+    "brand_name": "Lamborghini",
+    "http_status": 200,
+    "records_count": 10
+  },
+  "raw_response": {
+    "Count": 10,
+    "Message": "Response returned successfully",
+    "SearchCriteria": "MakeId:502",
+    "Results": [
+      {
+        "Make_ID": 502,
+        "Make_Name": "Lamborghini",
+        "Model_ID": 2066,
+        "Model_Name": "Murcielago"
+      },
+      {
+        "Make_ID": 502,
+        "Make_Name": "Lamborghini",
+        "Model_ID": 2067,
+        "Model_Name": "Gallardo"
+      },
+      {
+        "Make_ID": 502,
+        "Make_Name": "Lamborghini",
+        "Model_ID": 8619,
+        "Model_Name": "Diablo"
+      },
+      {
+        "Make_ID": 502,
+        "Make_Name": "Lamborghini",
+        "Model_ID": 8621,
+        "Model_Name": "147"
+      },
+      {
+        "Make_ID": 502,
+        "Make_Name": "Lamborghini",
+        "Model_ID": 9927,
+        "Model_Name": "Aventador"
+      },
+      {
+        "Make_ID": 502,
+        "Make_Name": "Lamborghini",
+        "Model_ID": 9928,
+        "Model_Name": "Huracan"
+      },
+      {
+        "Make_ID": 502,
+        "Make_Name": "Lamborghini",
+        "Model_ID": 25121,
+        "Model_Name": "URUS"
+      },
+      {
+        "Make_ID": 502,
+        "Make_Name": "Lamborghini",
+        "Model_ID": 27375,
+        "Model_Name": "Roadster"
+      },
+      {
+        "Make_ID": 502,
+        "Make_Name": "Lamborghini",
+        "Model_ID": 32362,
+        "Model_Name": "Revuelto"
+      },
+      {
+        "Make_ID": 502,
+        "Make_Name": "Lamborghini",
+        "Model_ID": 37318,
+        "Model_Name": "Temerario"
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "_metadata": {
+    "extraction_timestamp": "2026-02-13T22:35:37.874770Z",
+    "source_api": "NHTSA vPIC",
+    "endpoint": "GetModelsForMakeId",
+    "make_id": 4767,
+    "brand_name": "Pagani",
+    "http_status": 200,
+    "records_count": 2
+  },
+  "raw_response": {
+    "Count": 2,
+    "Message": "Response returned successfully",
+    "SearchCriteria": "MakeId:4767",
+    "Results": [
+      {
+        "Make_ID": 4767,
+        "Make_Name": "Pagani",
+        "Model_ID": 10444,
+        "Model_Name": "Huayra"
+      },
+      {
+        "Make_ID": 4767,
+        "Make_Name": "Pagani",
+        "Model_ID": 36962,
+        "Model_Name": "Utopia"
+      }
+    ]
+  }
+}

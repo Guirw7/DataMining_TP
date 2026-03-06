@@ -1,0 +1,185 @@
+================================================================================
+    PIPELINE DATA ENGINEERING - ARCHITECTURE MÉDAILLON COMPLÈTE
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                         🌐 SOURCE DE DONNÉES                                 │
+│                         API NHTSA vPIC (Publique)                            │
+│                  https://vpic.nhtsa.dot.gov/api/                            │
+│              Endpoint: GetModelsForMakeId/{MakeId}?format=json              │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                      │
+                                      │ HTTP GET Request
+                                      ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                       🟤 COUCHE BRONZE (Raw Data)                            │
+│                    "Le brut est sacré" - Immuable                            │
+├─────────────────────────────────────────────────────────────────────────────┤
+│  Dossier: bronze/source=nhtsa/endpoint=getmodels/                            │
+│                                                                               │
+│  📄 15 fichiers JSON (un par marque) :                                       │
+│     ├── Aston_Martin_440_*.json       (18 modèles)                          │
+│     ├── Audi_582_*.json               (55 modèles)                          │
+│     ├── BMW_452_*.json                (258 modèles) ⭐                       │
+│     ├── Bentley_583_*.json            (12 modèles)                          │
+│     ├── Bugatti_454_*.json            (6 modèles)                           │
+│     ├── Ferrari_603_*.json            (60 modèles)                          │
+│     ├── Koenigsegg_1896_*.json        (6 modèles)                           │
+│     ├── Lamborghini_502_*.json        (10 modèles)                          │
+│     ├── Lotus_466_*.json              (19 modèles)                          │
+│     ├── Maserati_443_*.json           (14 modèles)                          │
+│     ├── McLaren_2236_*.json           (19 modèles)                          │
+│     ├── Mercedes_Benz_449_*.json      (60 modèles)                          │
+│     ├── Pagani_4767_*.json            (2 modèles)                           │
+│     ├── Porsche_584_*.json            (15 modèles)                          │
+│     ├── Rolls_Royce_445_*.json        (15 modèles)                          │
+│     └── _manifest.json                (Métadonnées d'extraction)            │
+│                                                                               │
+│  ✅ Total: 569 modèles extraits                                              │
+│  ✅ Format: JSON brut (non transformé)                                       │
+│  ✅ Traçabilité: Timestamp + métadonnées                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                      │
+                                      │ 🔄 Nettoyage & Normalisation
+                                      │    • Typage: IDs → int
+                                      │    • Normalisation: MAJUSCULES
+                                      │    • Déduplication: Model_ID
+                                      │    • Trimming: Espaces superflus
+                                      ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                      ⚪ COUCHE SILVER (Cleaned Data)                         │
+│                    Base de données relationnelle                             │
+├─────────────────────────────────────────────────────────────────────────────┤
+│  Fichier: automotive_data.db (SQLite)                                        │
+│                                                                               │
+│  📊 Table MARQUE (15 enregistrements) :                                      │
+│  ┌────────────┬───────────────┐                                              │
+│  │ make_id    │ make_name     │                                              │
+│  │ (PK, INT)  │ (TEXT, UNIQUE)│                                              │
+│  └────────────┴───────────────┘                                              │
+│                     │                                                         │
+│                     │ 1                                                       │
+│                     │                                                         │
+│                     │ N                                                       │
+│  📊 Table MODELE (569 enregistrements) :                                     │
+│  ┌────────────┬──────────────┬────────────┐                                 │
+│  │ model_id   │ model_name   │ make_id    │                                 │
+│  │ (PK, INT)  │ (TEXT)       │ (FK, INT)  │                                 │
+│  └────────────┴──────────────┴────────────┘                                 │
+│                                                                               │
+│  ✅ Schéma normalisé (3NF)                                                   │
+│  ✅ Intégrité référentielle: CASCADE                                         │
+│  ✅ Contraintes: UNIQUE, CHECK, NOT NULL                                     │
+│  ✅ Index: make_id, model_name                                               │
+│  ✅ Tests validés: 0 orphelin, 0 doublon                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                      │
+                                      │ 📊 Agrégation & KPI
+                                      │    • GROUP BY make_id
+                                      │    • COUNT(model_id)
+                                      │    • Calcul de pourcentages
+                                      ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                      🟡 COUCHE GOLD (Aggregated Data)                        │
+│                        Données métiers prêtes                                │
+├─────────────────────────────────────────────────────────────────────────────┤
+│  Vue SQL: V_MODELS_PER_BRAND                                                 │
+│  Table matérialisée: GOLD_MODELS_COUNT                                       │
+│                                                                               │
+│  📈 KPI Métier: Volume de modèles par marque                                 │
+│  ┌──────────────────┬─────────────┬────────────┬───────────────┐            │
+│  │ brand_name       │ models_count│ percentage │ portfolio_size│            │
+│  ├──────────────────┼─────────────┼────────────┼───────────────┤            │
+│  │ BMW              │ 258         │ 45.34%     │ Très Large    │ ⭐         │
+│  │ MERCEDES-BENZ    │ 60          │ 10.54%     │ Large         │            │
+│  │ FERRARI          │ 60          │ 10.54%     │ Large         │            │
+│  │ AUDI             │ 55          │  9.67%     │ Large         │            │
+│  │ LOTUS            │ 19          │  3.34%     │ Petit         │            │
+│  │ MCLAREN          │ 19          │  3.34%     │ Petit         │            │
+│  │ ASTON MARTIN     │ 18          │  3.16%     │ Petit         │            │
+│  │ ROLLS-ROYCE      │ 15          │  2.64%     │ Petit         │            │
+│  │ PORSCHE          │ 15          │  2.64%     │ Petit         │            │
+│  │ MASERATI         │ 14          │  2.46%     │ Petit         │            │
+│  │ BENTLEY          │ 12          │  2.11%     │ Petit         │            │
+│  │ LAMBORGHINI      │ 10          │  1.76%     │ Petit         │            │
+│  │ BUGATTI          │  6          │  1.05%     │ Très Petit    │            │
+│  │ KOENIGSEGG       │  6          │  1.05%     │ Très Petit    │            │
+│  │ PAGANI           │  2          │  0.35%     │ Très Petit    │            │
+│  └──────────────────┴─────────────┴────────────┴───────────────┘            │
+│                                                                               │
+│  📁 Export CSV: gold/kpi_models_per_brand.csv                                │
+│  ✅ 15 marques analysées                                                     │
+│  ✅ Statistiques: Moyenne=37.93, Médiane=15, Écart-type=63.93               │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                      │
+                                      │ 📊 Visualisation
+                                      ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                      📊 VISUALISATIONS (Matplotlib/Seaborn)                  │
+├─────────────────────────────────────────────────────────────────────────────┤
+│  gold/visualizations/                                                         │
+│     ├── 01_models_per_brand_barplot.png     (Barplot horizontal)            │
+│     ├── 02_market_share_piechart.png        (Pie chart)                     │
+│     ├── 03_portfolio_size_barplot.png       (Barplot catégorisé)            │
+│     └── 04_dashboard_summary.png            (Dashboard complet)             │
+│                                                                               │
+│  ✅ 4 graphiques professionnels générés                                      │
+│  ✅ Résolution: 300 DPI                                                      │
+│  ✅ Format: PNG                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+                            📜 SCRIPTS PYTHON (7)
+================================================================================
+
+    01_api_exploration.py          → Étape 1: Analyse API
+    03_bronze_extraction.py        → Étape 3: Extraction Bronze
+    04_data_cleaning.py            → Étape 4: Nettoyage
+    05_create_database.py          → Étape 5: Création DB
+    07_load_silver.py              → Étape 7: Chargement Silver
+    09_gold_layer.py               → Étape 9: Couche Gold
+    10_data_visualization.py       → Étape 10: Visualisation
+
+    run_pipeline.py                → 🚀 Orchestrateur complet
+
+================================================================================
+                          📚 DOCUMENTATION COMPLÈTE
+================================================================================
+
+    README.md                      → Documentation principale
+    SYNTHESE_PROJET.md             → Synthèse des 10 étapes
+    VERIFICATION.md                → Guide de vérification
+    ARCHITECTURE.txt               → Ce fichier
+    docs/mcd_automotive.md         → Modèle Conceptuel de Données
+    docs/brand_makeids.json        → Mapping marques → MakeIds
+    requirements.txt               → Dépendances Python
+    .gitignore                     → Configuration Git
+
+================================================================================
+                          🎯 RÉSULTATS GLOBAUX
+================================================================================
+
+    Marques analysées              : 15
+    Modèles extraits               : 569
+    Taux de complétude             : 100%
+    Taux de validité               : 100%
+    Intégrité référentielle        : 100% (0 orphelin)
+    Déduplication                  : 100% (0 doublon)
+    
+    Durée d'exécution totale       : ~10-15 secondes
+    Taille totale des données      : ~500 KB
+    Fichiers générés               : 40+
+
+================================================================================
+                         ✅ PROJET 100% COMPLET
+================================================================================
+
+🎉 Architecture Médaillon (Bronze/Silver/Gold) implémentée avec succès
+🎉 10 étapes du cours réalisées conformément aux spécifications
+🎉 Pipeline Data Engineering professionnel et opérationnel
+
+Pour exécuter le pipeline complet :
+    source venv/bin/activate
+    python run_pipeline.py
+
+Pour plus de détails : README.md ou SYNTHESE_PROJET.md

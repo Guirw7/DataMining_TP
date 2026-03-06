@@ -1,0 +1,132 @@
+{
+  "extraction_date": "2026-02-13T22:35:40.653460Z",
+  "layer": "bronze",
+  "source": "nhtsa_vpic",
+  "endpoint": "GetModelsForMakeId",
+  "total_brands": 15,
+  "successful_extractions": 15,
+  "failed_extractions": 0,
+  "total_models_extracted": 569,
+  "extractions": [
+    {
+      "brand_name": "Aston Martin",
+      "make_id": 440,
+      "success": true,
+      "count": 18,
+      "filepath": "bronze/source=nhtsa/endpoint=getmodels\\Aston_Martin_440_20260213_223520.json",
+      "timestamp": "2026-02-13T22:35:20.368793Z"
+    },
+    {
+      "brand_name": "Audi",
+      "make_id": 582,
+      "success": true,
+      "count": 55,
+      "filepath": "bronze/source=nhtsa/endpoint=getmodels\\Audi_582_20260213_223521.json",
+      "timestamp": "2026-02-13T22:35:21.902677Z"
+    },
+    {
+      "brand_name": "BMW",
+      "make_id": 452,
+      "success": true,
+      "count": 258,
+      "filepath": "bronze/source=nhtsa/endpoint=getmodels\\BMW_452_20260213_223523.json",
+      "timestamp": "2026-02-13T22:35:23.133294Z"
+    },
+    {
+      "brand_name": "Bentley",
+      "make_id": 583,
+      "success": true,
+      "count": 12,
+      "filepath": "bronze/source=nhtsa/endpoint=getmodels\\Bentley_583_20260213_223524.json",
+      "timestamp": "2026-02-13T22:35:24.667411Z"
+    },
+    {
+      "brand_name": "Bugatti",
+      "make_id": 454,
+      "success": true,
+      "count": 6,
+      "filepath": "bronze/source=nhtsa/endpoint=getmodels\\Bugatti_454_20260213_223526.json",
+      "timestamp": "2026-02-13T22:35:26.173848Z"
+    },
+    {
+      "brand_name": "Ferrari",
+      "make_id": 603,
+      "success": true,
+      "count": 60,
+      "filepath": "bronze/source=nhtsa/endpoint=getmodels\\Ferrari_603_20260213_223527.json",
+      "timestamp": "2026-02-13T22:35:27.628105Z"
+    },
+    {
+      "brand_name": "Koenigsegg",
+      "make_id": 1896,
+      "success": true,
+      "count": 6,
+      "filepath": "bronze/source=nhtsa/endpoint=getmodels\\Koenigsegg_1896_20260213_223529.json",
+      "timestamp": "2026-02-13T22:35:29.070411Z"
+    },
+    {
+      "brand_name": "Lamborghini",
+      "make_id": 502,
+      "success": true,
+      "count": 10,
+      "filepath": "bronze/source=nhtsa/endpoint=getmodels\\Lamborghini_502_20260213_223530.json",
+      "timestamp": "2026-02-13T22:35:30.913740Z"
+    },
+    {
+      "brand_name": "Lotus",
+      "make_id": 466,
+      "success": true,
+      "count": 19,
+      "filepath": "bronze/source=nhtsa/endpoint=getmodels\\Lotus_466_20260213_223532.json",
+      "timestamp": "2026-02-13T22:35:32.142622Z"
+    },
+    {
+      "brand_name": "Maserati",
+      "make_id": 443,
+      "success": true,
+      "count": 14,
+      "filepath": "bronze/source=nhtsa/endpoint=getmodels\\Maserati_443_20260213_223533.json",
+      "timestamp": "2026-02-13T22:35:33.478385Z"
+    },
+    {
+      "brand_name": "McLaren",
+      "make_id": 2236,
+      "success": true,
+      "count": 19,
+      "filepath": "bronze/source=nhtsa/endpoint=getmodels\\McLaren_2236_20260213_223534.json",
+      "timestamp": "2026-02-13T22:35:34.804517Z"
+    },
+    {
+      "brand_name": "Mercedes-Benz",
+      "make_id": 449,
+      "success": true,
+      "count": 60,
+      "filepath": "bronze/source=nhtsa/endpoint=getmodels\\Mercedes_Benz_449_20260213_223536.json",
+      "timestamp": "2026-02-13T22:35:36.136354Z"
+    },
+    {
+      "brand_name": "Pagani",
+      "make_id": 4767,
+      "success": true,
+      "count": 2,
+      "filepath": "bronze/source=nhtsa/endpoint=getmodels\\Pagani_4767_20260213_223537.json",
+      "timestamp": "2026-02-13T22:35:37.874770Z"
+    },
+    {
+      "brand_name": "Porsche",
+      "make_id": 584,
+      "success": true,
+      "count": 15,
+      "filepath": "bronze/source=nhtsa/endpoint=getmodels\\Porsche_584_20260213_223539.json",
+      "timestamp": "2026-02-13T22:35:39.208177Z"
+    },
+    {
+      "brand_name": "Rolls-Royce",
+      "make_id": 445,
+      "success": true,
+      "count": 15,
+      "filepath": "bronze/source=nhtsa/endpoint=getmodels\\Rolls_Royce_445_20260213_223540.json",
+      "timestamp": "2026-02-13T22:35:40.641605Z"
+    }
+  ]
+}
