@@ -316,7 +316,7 @@ python scripts/10_data_visualization.py
 
 ## 👨‍💻 Auteur
 
-**Rôle** : Senior Data Engineer
+**Humains** : Camille DEPREST et Guillaume BARBAN
 **Cours** : Data Mining - Nicolas Jaume
 **Institution** : ESGI
 **Date** : 2026
